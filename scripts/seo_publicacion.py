@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 ORG = {"@type": "Organization", "name": "Jeiperd Solutions", "url": "https://jeiperd-servicios.vercel.app/"}
-GOOGLE_VERIF = "google2cf860c57e9ffff8.html"
+GOOGLE_VERIF = "google894f9d2bb0749bda.html"
 INDEXNOW_KEY = "82a7a7e989141bcb33c8e323d47e9f6c"  # gitleaks:allow (clave pública de IndexNow: se sirve a propósito)
 MARCA_LD = "seo-jsonld"
 FAVICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="{fondo}"/>'
