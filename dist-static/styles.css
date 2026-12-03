@@ -184,3 +184,4 @@ footer.foot { padding-block: var(--space-8); border-top: 1px solid var(--c-borde
   .p03w-launcher, .btn, .p03w-btn, .p03w-chip { transition: none; }
   .p03w-launcher:hover { transform: none; }
 }
+.seo-red{margin:1em 0 0;font-size:.875em}.seo-red a{color:inherit}

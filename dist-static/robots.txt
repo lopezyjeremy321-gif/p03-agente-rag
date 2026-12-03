@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://p03-agente-rag-demo.vercel.app/sitemap.xml

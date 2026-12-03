@@ -1,0 +1,14 @@
+{
+  "raiz": "dist-static",
+  "url": "https://p03-agente-rag-demo.vercel.app",
+  "nombre": "Peluquería Mirlo (demostración)",
+  "resumen": "Sitio de demostración de un asistente con IA (agente RAG) para una peluquería ficticia: responde con los documentos del negocio, muestra de cuál sale cada dato y avisa cuando no lo sabe. Esta versión estática usa respuestas pregrabadas de la evaluación real.",
+  "css": "styles.css",
+  "favicon": {"fondo": "#1f1d2b", "tinta": "#ffffff", "letra": "M"},
+  "paginas": {
+    "/": {"archivo": "index.html", "description": "Demostración de un asistente con IA (agente RAG) que responde con los documentos de una peluquería ficticia, cita su fuente y avisa cuando no lo sabe."}
+  },
+  "cabeceras": [
+    {"source": "/(.*)", "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"}
+  ]
+}

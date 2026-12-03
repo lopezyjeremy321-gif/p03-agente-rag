@@ -33,6 +33,15 @@ idx = idx.replace("Sitio de demostración: el negocio, los precios y los datos s
                   "Sitio de demostración con respuestas pregrabadas: el negocio, los precios y los datos son ficticios.")
 (OUT / "index.html").write_text(idx, encoding="utf-8")
 (OUT / "vercel.json").write_text(json.dumps({"headers": [{"source": "/(.*)", "headers": [
-    {"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "no-referrer"},
-    {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"}]}]}, indent=1), encoding="utf-8")
+    {"key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"},
+    {"key": "Strict-Transport-Security", "value": "max-age=63072000"},
+    {"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
+    {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()"},
+    {"key": "X-Frame-Options", "value": "DENY"}]}]}, indent=1), encoding="utf-8")
+# SEO de publicación: canonical, Open Graph, JSON-LD, sitemap, llms.txt y verificaciones (seo/publicacion.json)
+if (ROOT / "seo" / "og.png").exists():
+    shutil.copy(ROOT / "seo" / "og.png", OUT / "og.png")
+sys.path.insert(0, str(ROOT / "scripts"))
+import seo_publicacion  # noqa: E402
+seo_publicacion.aplicar(ROOT / "seo" / "publicacion.json")
 print("dist-static listo:", len(items), "respuestas")
