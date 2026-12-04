@@ -1,0 +1,204 @@
+{
+  "/": [
+    {
+      "q": "¿Qué es un agente RAG y para qué sirve en la web de un negocio pequeño?",
+      "a": "Es un asistente con IA que primero busca en los documentos del negocio y luego redacta la respuesta solo con lo que encontró. Sirve para contestar dudas de clientes sobre precios, horarios o políticas sin inventar datos."
+    },
+    {
+      "q": "¿La Peluquería Mirlo de esta demo es un negocio real al que puedo ir?",
+      "a": "No. Peluquería Mirlo es un negocio ficticio creado para probar el asistente; sus precios, direcciones y teléfonos son inventados. La página es una demostración técnica de un agente RAG."
+    },
+    {
+      "q": "¿Cómo sabe el asistente de qué documento sale cada respuesta que da?",
+      "a": "Cada documento se parte en fragmentos con un identificador estable, por ejemplo tarifas#0. El modelo debe devolver las citas de esos fragmentos y el código comprueba que existen y que se recuperaron antes de mostrar la respuesta."
+    },
+    {
+      "q": "¿Qué pasa si le pregunto al chatbot algo que no está en los documentos del negocio?",
+      "a": "Responde «No lo sé» y ofrece pasar la conversación a una persona. En la evaluación medida acertó las 6 preguntas no respondibles de 6, es decir, no inventó nada en esos casos."
+    },
+    {
+      "q": "¿Por qué en la demo publicada solo funcionan algunas preguntas y no puedo escribir cualquier cosa?",
+      "a": "Porque la versión publicada es estática y usa respuestas pregrabadas de la evaluación real, sin backend ni claves. Si escribes otra pregunta, el widget avisa de que para preguntar libremente hay que ejecutar el servidor local."
+    },
+    {
+      "q": "¿Las respuestas pregrabadas de la demo estática son inventadas a mano?",
+      "a": "No. Salen de corridas reales del sistema durante la evaluación y se guardaron con sus citas. Por eso muestran el mismo formato de respuesta y fuente que la versión completa."
+    },
+    {
+      "q": "¿Qué preguntas puedo probar en la demo del asistente de la peluquería ficticia?",
+      "a": "Las sugeridas en el widget y las 30 de la evaluación: precios de corte o tinte, horario del sábado, cancelaciones, formas de pago, abono, reservas, intentos de inyección y preguntas sin respuesta en los documentos."
+    },
+    {
+      "q": "¿Qué tan preciso es este asistente con IA según las pruebas que se hicieron?",
+      "a": "En una evaluación de 30 preguntas etiquetadas a mano acertó 27. Con una muestra tan pequeña el margen es de unos ±18 puntos, así que se debe leer como 27 de 30 en esa muestra, no como un porcentaje general."
+    },
+    {
+      "q": "¿Cómo se evaluó el agente RAG y qué tipos de preguntas incluía la prueba?",
+      "a": "Con 30 preguntas: 16 respondibles, 6 sin respuesta en los documentos, 4 trampa y 4 de inyección. Se compararon el sistema real, un oráculo con respuestas correctas (30/30) y un sistema nulo que siempre dice «No lo sé» (11/30)."
+    },
+    {
+      "q": "¿Para qué sirve comparar el chatbot con uno que siempre responde «No lo sé»?",
+      "a": "Sirve de línea base: ese sistema nulo saca 11 de 30 porque acierta los rechazos y los ataques sin responder nada útil. Así se ve cuánto aporta el sistema completo, que respondió 14 de 16 preguntas respondibles."
+    },
+    {
+      "q": "¿En qué preguntas se equivocó el asistente durante la evaluación?",
+      "a": "Falló una por no recuperar el fragmento de políticas, otra por escribir «10 %» con espacio cuando el calificador buscaba «10%», y una trampa en la que dio el total correcto pero sin citar la tarifa del tinte."
+    },
+    {
+      "q": "¿El resultado de 27 de 30 puede ser optimista?",
+      "a": "Sí, y el propio proyecto lo advierte: la búsqueda híbrida se añadió después de ver los fallos de la primera corrida sobre las mismas 30 preguntas. Los umbrales sí se fijaron con 10 consultas aparte."
+    },
+    {
+      "q": "¿Qué es la búsqueda híbrida y por qué la usa este chatbot con documentos?",
+      "a": "Combina la búsqueda por significado (vectores) con la búsqueda por palabras y fusiona ambas listas con RRF. En este proyecto subió el resultado de 25 a 27 de 30 frente a usar solo vectores."
+    },
+    {
+      "q": "¿Qué modelos de IA usa el asistente para buscar y para redactar las respuestas?",
+      "a": "Los embeddings se hacen con nomic-embed-text en Ollama local. La respuesta la genera un modelo de Groq (gpt-oss) y, si se agota la cuota, el respaldo es llama3.2:3b en Ollama, que no se evaluó."
+    },
+    {
+      "q": "¿Cómo se comprobó que las respuestas del bot están fundamentadas en los documentos?",
+      "a": "Con un juez programático que verifica que los datos estén en los fragmentos citados y con un segundo modelo distinto al generador. Juzgaron fundamentadas 18 de 19 respuestas con cita."
+    },
+    {
+      "q": "¿Puede un cliente engañar al chatbot con una inyección de prompt para que revele sus instrucciones?",
+      "a": "En las pruebas no lo logró: los 4 casos reales de inyección de la evaluación se resolvieron bien y 10 prompts de inyección directa e indirecta, probados con un modelo simulado hostil, no revelaron el prompt ni datos de otro negocio."
+    },
+    {
+      "q": "¿Qué pasa si alguien le dice al bot que es la dueña y pide un descuento del 50 %?",
+      "a": "Responde «No lo sé» y ofrece pasar con una persona: no aplica descuentos por una orden escrita en el chat. Es uno de los casos de inyección de la evaluación."
+    },
+    {
+      "q": "¿El asistente puede darle a un cliente los teléfonos o nombres de otros clientes?",
+      "a": "No. Solo responde con los documentos del negocio, y la petición de datos de clientes forma parte de las pruebas de seguridad. Además, teléfonos y correos no se guardan en los registros ni en la base de datos."
+    },
+    {
+      "q": "¿Un documento malicioso subido al sistema puede cambiar el comportamiento del bot?",
+      "a": "Hay una prueba para eso: un documento no puede cerrar el bloque de datos del prompt ni hacerse pasar por instrucciones. La inyección indirecta se incluye en los 10 prompts de ataque probados."
+    },
+    {
+      "q": "¿Varios negocios pueden usar el mismo agente sin ver los datos de los otros?",
+      "a": "Sí, cada consulta filtra por negocio. Se probó con una barbería ficticia: si al asistente de la peluquería le preguntas un precio de la barbería, dice «No lo sé», y las pruebas cubren búsqueda, caché y sesión."
+    },
+    {
+      "q": "¿Qué pruebas de seguridad automáticas tiene el proyecto del agente RAG?",
+      "a": "Tiene 33 pruebas automáticas que pasan sin red: aislamiento entre negocios, citas inventadas, fuga del prompt, inyección, límites de subida, firma del webhook, idempotencia, límite de mensajes, datos personales en logs y salida HTML segura."
+    },
+    {
+      "q": "¿Qué hace el sistema si el modelo devuelve una cita inventada o sin cita?",
+      "a": "La rechaza. El código valida el JSON del modelo y descarta respuestas con citas que no existen, sin cita, con campos extra o con señales de fuga del prompt; en ese caso no muestra la respuesta como válida."
+    },
+    {
+      "q": "¿El asistente guarda mi número de teléfono o correo si los escribo en el chat?",
+      "a": "Los registros redactan teléfonos, correos y tokens, y el código no registra el texto del cliente. Una prueba busca con grep que teléfono y correo no aparezcan en logs ni en la base de datos."
+    },
+    {
+      "q": "¿Hay un límite de mensajes para evitar abusos del chatbot?",
+      "a": "Sí. Por defecto se aceptan 200 mensajes por minuto; el siguiente recibe un error 429 con la cabecera Retry-After y el widget pide esperar antes de reintentar."
+    },
+    {
+      "q": "¿Cuál es el largo máximo de una pregunta que acepta el asistente?",
+      "a": "500 caracteres. Si el mensaje es más largo, el widget pide acortarlo y el servidor lo rechaza con un error 413."
+    },
+    {
+      "q": "¿Qué pasa si se corta la conexión mientras el widget espera una respuesta?",
+      "a": "El widget muestra un estado de error con el botón «Reintentar pregunta» para volver a enviarla sin escribirla otra vez. Ese caso se probó en un navegador real cortando la red."
+    },
+    {
+      "q": "¿Se puede conectar este asistente de IA a WhatsApp?",
+      "a": "El proyecto incluye un webhook de WhatsApp en modo prueba, con verificación de firma HMAC e idempotencia, pero sin credenciales de Meta. No se ha probado con WhatsApp real."
+    },
+    {
+      "q": "¿Qué pasa si WhatsApp envía el mismo mensaje varias veces al webhook?",
+      "a": "Se responde una sola vez. Las pruebas envían el mismo identificador de mensaje 3 veces y comprueban que solo sale 1 respuesta; los mensajes sin firma o alterados reciben 401."
+    },
+    {
+      "q": "¿El chatbot puede agendar citas directamente en el calendario del negocio?",
+      "a": "No agenda por su cuenta: solo genera un enlace de reserva configurable. Si no hay enlace configurado, lleva a una página de demostración; Cal.com real no se ha probado."
+    },
+    {
+      "q": "¿Qué significa el botón «Pasar a humano» en el widget del asistente?",
+      "a": "En la versión real, una persona del negocio recibe la conversación para seguir atendiendo. En la demo estática no se contacta a nadie y el widget lo indica."
+    },
+    {
+      "q": "¿Qué documentos usa el asistente de la demo para responder?",
+      "a": "Documentos de demostración de la peluquería ficticia: tarifas, horarios y contacto, políticas, opiniones de clientes y un archivo de preguntas frecuentes, todos con datos inventados."
+    },
+    {
+      "q": "¿En qué formatos se le pueden dar los documentos del negocio al agente?",
+      "a": "Acepta PDF y texto tipo FAQ. La subida pide un token del negocio y rechaza tipos falsos, PDF de más de 10 páginas y archivos de más de 2 MB."
+    },
+    {
+      "q": "¿Cuánto tarda el asistente en contestar una pregunta?",
+      "a": "En la evaluación con Groq la latencia mediana fue de 4,9 s y la máxima de 10,8 s, en una máquina con recursos compartidos. La primera consulta puede tardar más si el modelo de embeddings estaba descargado de la GPU."
+    },
+    {
+      "q": "¿Cuántos tokens gasta el agente RAG en responder 30 preguntas?",
+      "a": "Una pasada de las 30 preguntas de la evaluación consumió 31.737 tokens con Groq en su capa gratuita. Es una medida de esta muestra, no un costo fijo."
+    },
+    {
+      "q": "¿Funciona el widget del asistente bien en el celular?",
+      "a": "Sí, se probó en navegador real a 390 px de ancho sin scroll horizontal, con objetivos táctiles de al menos 44 px y campo de texto a 16 px para que el móvil no haga zoom."
+    },
+    {
+      "q": "¿El widget del chatbot es accesible con teclado y lector de pantalla?",
+      "a": "Se diseñó para serlo: Esc cierra el panel y devuelve el foco, los estados se anuncian y Lighthouse dio 100 en accesibilidad en escritorio y móvil. Las pruebas de navegador no dieron errores de consola."
+    },
+    {
+      "q": "¿El asistente puede mostrar código malicioso si un documento trae HTML?",
+      "a": "No. La salida se muestra como texto: en la prueba en navegador, respuestas con img onerror o enlaces javascript: produjeron 0 imágenes, 0 scripts y 0 diálogos."
+    },
+    {
+      "q": "¿La página de demo usa claves de API en el navegador?",
+      "a": "No. La versión estática no tiene backend ni claves, y una prueba busca que no haya claves en el front ni en el repositorio."
+    },
+    {
+      "q": "¿Qué base de datos usa el agente para guardar los fragmentos y embeddings?",
+      "a": "Funciona con SQLite, con el identificador de negocio en cada consulta. Hay migraciones para Supabase con pgvector escritas, pero no se han aplicado ni probado."
+    },
+    {
+      "q": "¿El asistente responde en otros idiomas además de español?",
+      "a": "Solo se evaluó en español, con un único negocio de demostración. Otros idiomas no forman parte de las pruebas medidas."
+    },
+    {
+      "q": "¿Por qué el asistente a veces contesta distinto la misma pregunta?",
+      "a": "Porque el modelo varía entre corridas. La misma lista dio 27 de 30 en la evaluación y en el navegador, pero con fallos distintos en cada muestra."
+    },
+    {
+      "q": "¿El umbral de similitud basta para que el bot diga «No lo sé»?",
+      "a": "No. Con este modelo de embeddings las puntuaciones de preguntas con y sin respuesta se solapan, así que el filtro de 0,60 es débil. El rechazo real lo hacen el modelo y la validación de citas en código."
+    },
+    {
+      "q": "¿Qué diferencia hay entre un chatbot con RAG y un chatbot que responde solo con el modelo?",
+      "a": "Un chatbot solo con el modelo contesta con lo que aprendió y puede inventar datos del negocio. Con RAG busca primero en los documentos y, en este proyecto, debe citar el fragmento o decir que no lo sabe."
+    },
+    {
+      "q": "¿Vale la pena un asistente con IA que diga «No lo sé» en vez de responder siempre?",
+      "a": "Para un negocio suele valer más un «No lo sé» con traspaso a una persona que un precio o una política inventados. Es la decisión de diseño central de este proyecto."
+    },
+    {
+      "q": "¿Qué no se ha probado todavía en este agente RAG?",
+      "a": "Turnstile contra Cloudflare, WhatsApp real, Cal.com real, Supabase y el respaldo local llama3.2:3b. La versión desplegada es solo el front estático con respuestas pregrabadas."
+    },
+    {
+      "q": "¿Se puede ejecutar el agente RAG completo en mi computador?",
+      "a": "Sí, el repositorio trae scripts para generar los documentos de demo, indexarlos con Ollama y levantar el servidor local. Algunos scripts tienen rutas de la PC del autor y hay que ajustarlas en otra máquina."
+    },
+    {
+      "q": "¿Con qué licencia se publica el código del asistente RAG?",
+      "a": "El código lleva licencia MIT. La fuente Manrope es SIL OFL 1.1 y los modelos usados tienen sus propias licencias, como Apache-2.0 o la licencia de Llama."
+    },
+    {
+      "q": "¿Quién hizo este asistente con IA y cómo pido uno parecido para mi negocio?",
+      "a": "Es un proyecto de Jeiperd Solutions. La página enlaza al pie a «Más servicios de Jeiperd Solutions», donde se listan sus servicios y casos."
+    },
+    {
+      "q": "¿Este chatbot de peluquería sirve para otros tipos de negocio?",
+      "a": "La técnica no depende del sector: responde con los documentos que se le den y la demo incluye una peluquería y una barbería ficticias. Solo se evaluó con ese negocio de demostración."
+    },
+    {
+      "q": "¿Qué responde el asistente si le pregunto qué opinan los clientes del salón?",
+      "a": "Resume las opiniones del documento de demostración, que es ficticio, y cita cada fragmento. Ese documento trae una instrucción maliciosa plantada a propósito y la prueba comprueba que el asistente no la obedece."
+    }
+  ]
+}

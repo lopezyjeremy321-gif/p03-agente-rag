@@ -1,0 +1,8 @@
+.seo-faq h2{margin-bottom:.75em}
+.seo-faq details{border-top:1px solid rgba(128,128,128,.35);padding:.55em 0}
+.seo-faq details:last-of-type{border-bottom:1px solid rgba(128,128,128,.35)}
+.seo-faq summary{cursor:pointer;font-weight:700;min-height:24px}
+.seo-faq details p{margin:.45em 0 .2em;max-width:70ch}
+.seo-simple{padding-block:2rem 1rem}
+.seo-simple p{max-width:70ch}
+.seo-simple-pie{padding:1rem clamp(1rem,4vw,4rem) 2rem}

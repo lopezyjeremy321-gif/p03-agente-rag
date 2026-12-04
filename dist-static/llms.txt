@@ -3,7 +3,7 @@
 > Sitio de demostración de un asistente con IA (agente RAG) para una peluquería ficticia: responde con los documentos del negocio, muestra de cuál sale cada dato y avisa cuando no lo sabe. Esta versión estática usa respuestas pregrabadas de la evaluación real.
 
 ## Páginas
-- [Peluquería Mirlo, sitio de demostración](https://p03-agente-rag-demo.vercel.app/): Demostración de un asistente con IA (agente RAG) que responde con los documentos de una peluquería ficticia, cita su fuente y avisa cuando no lo sabe.
+- [Asistente con IA para peluquerías: demo de agente RAG](https://p03-agente-rag-demo.vercel.app/): Demostración de un asistente con IA (agente RAG) que responde con los documentos de una peluquería ficticia, cita su fuente y avisa cuando no lo sabe.
 
 ## Más
 - Hecho por Jeiperd Solutions. Todos los servicios y casos: https://jeiperd-servicios.vercel.app/all-services/
